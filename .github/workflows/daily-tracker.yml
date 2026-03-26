@@ -1,0 +1,27 @@
+name: BYD ATTO 3 Daily Deal Tracker
+
+on:
+  schedule:
+    # Run at 8:00 AM UTC+11 (Melbourne time) = 21:00 UTC
+    # Adjust for daylight saving: UTC+11 = 21:00 UTC, UTC+10 = 22:00 UTC
+    - cron: '0 21 * * 1-5'
+  workflow_dispatch:  # Allow manual trigger
+
+jobs:
+  track-deals:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+        
+    - name: Run deal tracker
+      env:
+        GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+      run: |
+        python byd_deal_tracker.py
